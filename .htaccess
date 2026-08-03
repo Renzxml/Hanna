@@ -1,0 +1,5 @@
+# Block direct browser access to the log file
+<Files "visits.log">
+    Order Allow,Deny
+    Deny from all
+</Files>

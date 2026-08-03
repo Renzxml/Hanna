@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A Love Letter For You</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PIN SCREEN ===== -->
+  <div id="pinScreen">
+    <!-- Petals sit behind everything, outside flex flow -->
+    <div class="petal-container" id="pinPetalContainer"></div>
+    <!-- The modal card, centered by flex on #pinScreen -->
+    <div class="pin-card">
+      <div class="pin-lock" id="pinLock">&#x1F512;</div>
+      <h2 class="pin-title">Enter the PIN</h2>
+      <p class="pin-hint">Hint: our monthsary<br><span style="font-size:.85rem;opacity:.7">(MMDDYYYY)</span></p>
+      <div class="pin-dots" id="pinDots">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <div class="pin-keypad">
+        <button class="pin-key" onclick="pinPress('1')">1</button>
+        <button class="pin-key" onclick="pinPress('2')">2</button>
+        <button class="pin-key" onclick="pinPress('3')">3</button>
+        <button class="pin-key" onclick="pinPress('4')">4</button>
+        <button class="pin-key" onclick="pinPress('5')">5</button>
+        <button class="pin-key" onclick="pinPress('6')">6</button>
+        <button class="pin-key" onclick="pinPress('7')">7</button>
+        <button class="pin-key" onclick="pinPress('8')">8</button>
+        <button class="pin-key" onclick="pinPress('9')">9</button>
+        <button class="pin-key pin-key-clear" onclick="pinClear()">&#x232B;</button>
+        <button class="pin-key" onclick="pinPress('0')">0</button>
+        <button class="pin-key pin-key-enter" onclick="pinSubmit()">&#x2713;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ENVELOPE INTRO SCREEN (starts hidden, revealed after PIN) ===== -->
+  <div id="introScreen" class="hidden">
+
+    <div class="petal-container" id="petalContainer"></div>
+
+    <div class="intro-content">
+      <p class="intro-from">something special is waiting for you &#x2728;</p>
+
+      <div class="envelope" id="envelope">
+        <div class="env-body">
+          <div class="env-flap env-flap-left"></div>
+          <div class="env-flap env-flap-right"></div>
+          <div class="env-flap env-flap-bottom"></div>
+          <div class="env-flap env-flap-top" id="envFlapTop"></div>
+          <div class="env-letter" id="envLetter">
+            <span>&#x1F48C;</span>
+          </div>
+        </div>
+        <div class="env-heart">&#x1F49B;</div>
+      </div>
+
+      <button class="open-btn" id="openBtn" aria-label="Open the letter">
+        Open This Letter
+      </button>
+      <p class="intro-hint">~ tap to begin ~</p>
+    </div>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="media/music.mp3" type="audio/mpeg" />
+    <source src="media/music.ogg" type="audio/ogg" />
+  </audio>
+
+  <!-- Mute toggle -->
+  <button class="music-toggle" id="musicToggle" aria-label="Mute music" title="Mute / Unmute music">
+    &#x1F3B5;
+  </button>
+
+  <!-- Floating decorations -->
+  <div class="floating-deco">&#x1F33C;</div>
+  <div class="floating-deco">&#x1F370;</div>
+  <div class="floating-deco">&#x1F98B;</div>
+  <div class="floating-deco">&#x1F9C1;</div>
+  <div class="floating-deco">&#x1F338;</div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="letter-header">
+      <div class="header-icon">&#x1F48C;</div>
+      <h1>A Little Note for You</h1>
+      <p class="subtitle">~ with love, on our 1st Monthsary ~</p>
+      <div class="sweet-divider">&#x1F36B;&#x1F36C;&#x1F338;&#x1F36D;&#x1F33C;&#x1F36D;&#x1F338;&#x1F36C;&#x1F36B;</div>
+    </header>
+
+    <!-- Letter scroll -->
+    <main class="letter-scroll">
+
+      <!-- Section 1 -->
+      <section class="letter-section">
+        <div class="paper-card">
+          <div class="stamp">&#x1F48C;</div>
+          <p class="letter-text">
+            My dearest Hanna,<br><br>
+            When I look at you it feels like I’m standing beneath a glazy night sky, where your 
+            beauty shines brighter than an endless sea of stars. You’re radiant, calming, and 
+            full of wonder, and I can’t help but feel grateful every day that I get to admire 
+            you and call you mine.
+          </p>
+        </div>
+        <div class="media-placeholder">
+          <img src="media/photo1.jpg?v=1" alt="A memory together" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="placeholder-label">&#x1F4F7; How I see your Beauty</div>
+        </div>
+      </section>
+
+      <div class="section-divider">&#x1F33C; &middot; &middot; &middot; &middot; &middot; &#x1F33C;</div>
+
+      <!-- Section 2 -->
+      <section class="letter-section reverse">
+        <div class="media-placeholder">
+          <img src="media/photo2.jpg" alt="A special day" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="placeholder-label">&#x1F4F7; Secret language.</div>
+        </div>
+        <div class="paper-card">
+          <div class="stamp">&#x1F36B;</div>
+          <p class="letter-text"> 
+            I love how you playfully hold my hand, turning every touch into something alive and full of joy. The way you trace and intertwine your fingers with mine makes me feel like our hearts are speaking their own secret language.
+          </p>
+        </div>
+      </section>
+
+      <div class="section-divider">&#x1F370; &middot; &middot; &middot; &middot; &middot; &#x1F370;</div>
+
+      <!-- Section 3 - video -->
+      <section class="letter-section">
+        <div class="paper-card">
+          <div class="stamp">&#x1F338;</div>
+          <p class="letter-text">
+            I often dream of you dancing, moving with such grace that it feels like I’m watching the most beautiful music video. In those dreams it’s only you, glowing, radiant, and full of life, and I still call it a pre‑nup because even without me in the scene, my heart knows it’s a glimpse of the forever I want with you.
+          </p>
+        </div>
+        <div class="media-placeholder video-placeholder">
+          <video controls poster="media/video-thumb.jpg">
+            <source src="media/video1.mp4" type="video/mp4" />
+            Your browser does not support video.
+          </video>
+          <div class="placeholder-label">&#x1F3A5; A moment in motion</div>
+        </div>
+      </section>
+
+      <div class="section-divider">&#x1F366; &middot; &middot; &middot; &middot; &middot; &#x1F366;</div>
+
+      <!-- Section 4 -->
+      <section class="letter-section reverse">
+        <div class="media-placeholder">
+          <img src="media/photo3.jpg" alt="Us smiling" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="placeholder-label">&#x1F4F7; What you Love</div>
+        </div>
+        <div class="paper-card">
+          <div class="stamp">&#x1F33B;</div>
+          <p class="letter-text">
+            Your sweetness isn’t only in the way you love your favorite treats, but in how that joy reflects in your whole being. Watching you light up over something as simple as chocolate makes me realize how beautifully you savor life, and it makes me fall for you even more. And just like your love for flowers, you bring color and fragrance into my days, turning even the simplest moments into something beautiful.          </p>
+        </div>
+      </section>
+
+      <div class="section-divider">&#x1F98B; &middot; &middot; &middot; &middot; &middot; &#x1F98B;</div>
+
+      <!-- Swipeable Gallery Section -->
+      <section class="gallery-section letter-section">
+        <div class="gallery-wrapper">
+          <div class="gallery-header">
+            <span class="stamp-inline">&#x1F4FD;&#xFE0F;</span>
+            <h2 class="gallery-title">Our Little Album</h2>
+          </div>
+
+          <div class="swipe-hint" id="swipeHint">
+            <span class="swipe-arrow">&#x1F446;</span>
+            <span>swipe here</span>
+          </div>
+
+          <!-- Slides are built dynamically from media/gallery*.jpg via gallery.php -->
+          <div class="gallery-carousel" id="galleryCarousel"></div>
+
+          <div class="gallery-dots" id="galleryDots"></div>
+        </div>
+      </section>
+
+      <div class="section-divider">&#x1F338; &middot; &middot; &middot; &middot; &middot; &#x1F338;</div>
+
+      <!-- Section 5 -->
+      <section class="letter-section">
+        <div class="paper-card">
+          <div class="stamp">&#x1F49B;</div>
+          <p class="letter-text">
+            I could fill a hundred sweet jars with reasons why I love you
+            and still not run out of things to say. But for now, I'll let these
+            photos and words do the talking.<br><br>
+            Always yours,<br>
+            <span class="signature">Renzel &#x1F337;</span> 
+          </p>
+        </div>
+        <div class="media-placeholder">
+          <img src="media/photo4.jpg" alt="Our favorite place" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="placeholder-label">&#x1F4F7; Fill you with all the Love</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="letter-footer">
+      <div class="sweet-divider">&#x1F36B;&#x1F36D;&#x1F338;&#x1F370;&#x1F33C;&#x1F370;&#x1F338;&#x1F36D;&#x1F36B;</div>
+      <p>made with &#x1F370; &amp; &#x1F49B; just for you</p>
+      <p>08/03/2026</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
